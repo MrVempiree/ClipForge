@@ -1,0 +1,60 @@
+# .gitignore — ClipForge
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Generated media — never commit user content or renders
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.srt
+*.vtt
+*.ass
+*.png
+*.jpg
+*.jpeg
+# ...except documentation images explicitly placed under docs/assets/
+!docs/assets/*.png
+!docs/assets/*.jpg
+
+# Working outputs
+output/
+out/
+clips/
+frames/
+contact-sheets/
+tmp/
+temp/
+*.log
+
+# Transcripts and analysis of private media
+transcripts/
+*.transcript.json
+
+# Local configuration and secrets
+.env
+*.env
+config.local.json
+*.key
+*.pem
+credentials.json
+secrets/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
