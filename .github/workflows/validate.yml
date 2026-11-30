@@ -1,0 +1,33 @@
+name: Validate ClipForge
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Check environment
+        run: python scripts/check_environment.py
+
+      - name: Self-test (includes synthetic end-to-end render)
+        run: python scripts/self_test.py
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate JSON files
+        run: python -c "import json,glob; [json.load(open(f)) for f in glob.glob('**/*.json', recursive=True)]; print('all JSON files parse')"
