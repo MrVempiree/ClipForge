@@ -74,6 +74,25 @@ ClipForge optimises for the opposite:
 - 🔒 **Privacy-first** — media stays local unless you explicitly authorise an external provider. No DRM/paywall bypass, ever.
 - 🧪 **Tested for real** — self-test renders an actual synthetic clip end-to-end; unit suite covers the pipeline. See [Testing](#testing).
 
+## Verified feature status
+
+| Capability | Status |
+|---|---|
+| Media inspection (ffprobe) | Implemented and tested |
+| Editing blueprint validation | Implemented and tested |
+| Timestamp validation | Implemented and tested |
+| Caption validation (SRT/VTT) | Implemented and tested |
+| Frame extraction + contact sheets | Implemented and tested |
+| Real ffmpeg rendering (trim/crop/scale/subtitles/audio) | Implemented and tested (synthetic end-to-end) |
+| Render validation (ffprobe-based) | Implemented and tested |
+| Self-test runner | Implemented and tested |
+| Editorial scoring + rejection gates | Implemented as workflow rules (editorial judgement, ESTIMATED) |
+| Transcription (Whisper etc.) | Environment-dependent — detected, not bundled |
+| Speaker diarization, face tracking, AI vision | Environment-dependent — orchestrated when available, not bundled |
+| Real-source content understanding | Requires an authorised source video + transcription/vision provider; not demonstrated in this environment |
+
+See `docs/limitations.md` for the full honest list.
+
 ## How it works
 
 The agent runs an 11-stage pipeline (full detail in `workflows/complete-workflow.md` — no stage may be skipped to save time):
