@@ -1,6 +1,6 @@
 ---
 name: clipforge
-description: Quality-first AI agent skill for intelligent long-form to short-form video clipping, professional editing, captions, audio enhancement and automated quality control.
+description: ClipForge by MrVempiree — Quality-first AI agent skill for intelligent long-form to short-form video clipping, professional editing, captions, audio enhancement and automated quality control.
 ---
 
 # ClipForge — Long-Form Video to Short-Form Clips
