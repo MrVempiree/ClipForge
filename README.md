@@ -59,7 +59,7 @@ Automatic clip generators optimise for **volume**: they cut at every pause, slap
 ClipForge optimises for the opposite:
 
 - **Fewer clips, each one a complete story** — a real hook, real context, a real payoff.
-- **Editorial scoring, not random cuts** — every candidate is scored on a 100-point model (Hook 12, Information/entertainment value 15, Narrative completeness 15, Context/clarity 15, Retention 12, Payoff 10, Originality 8, Visual 5, Audio 3, Natural boundaries 5) and must pass mandatory **rejection gates**. A candidate that changes the speaker’s meaning, lacks context, has a misleading hook, is repetitive, or ends without a payoff is rejected.
+- **Editorial scoring, not random cuts** — every candidate is scored on a 100-point model (Hook 12, Information/entertainment value 15, Narrative completeness 15, Context/clarity 15, Retention 12, Payoff 10, Originality 8, Visual 5, Audio 3, Natural boundaries 5) and must pass mandatory **rejection gates**. A candidate that changes the speaker's meaning, lacks context, has a misleading hook, is repetitive, or ends without a payoff is rejected.
 - **Real rendering, not a mock** — clips are rendered with ffmpeg and then inspected frame by frame. A clip with corrupted output or misleading meaning fails regardless of its editorial score.
 - **Bounded self-repair** — when a defect is found, ClipForge classifies it, changes a parameter, re-renders and re-inspects (max 2 repair attempts per clip). It never repeats a failed render unchanged.
 - **Honest reporting** — every claim is labelled **VERIFIED** (measured), **ESTIMATED** (editorial judgement) or **UNVERIFIED** (not inspected). Nothing is claimed that was not measured.
@@ -156,7 +156,7 @@ python scripts/extract_frames.py input.mp4 --out frames/
 # Build a contact sheet from the frames
 python scripts/create_contact_sheet.py frames/ --out sheet.jpg
 
-# Validate a blueprint’s timestamps before rendering
+# Validate a blueprint's timestamps before rendering
 python scripts/validate_timestamps.py blueprint.json
 
 # Validate captions (SRT/VTT) before burn-in
@@ -258,7 +258,7 @@ See `docs/limitations.md` and `docs/troubleshooting.md`.
 
 ## Privacy and security
 
-Your media stays local unless you authorise an external provider. Never upload private media to a transcription or vision service without the user’s explicit authorisation. Generated media, transcripts, and logs are git-ignored by default. See `references/privacy-and-security.md` and `SECURITY.md`.
+Your media stays local unless you authorise an external provider. Never upload private media to a transcription or vision service without the user's explicit authorisation. Generated media, transcripts, and logs are git-ignored by default. See `references/privacy-and-security.md` and `SECURITY.md`.
 
 To report a security issue privately, see `SECURITY.md` — **do not open a public issue for a vulnerability.**
 
