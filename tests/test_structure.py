@@ -1,5 +1,6 @@
 """Static structure tests: required files exist and none are empty."""
 
+import re
 import unittest
 from pathlib import Path
 
@@ -25,6 +26,9 @@ REQUIRED = [
     "presets/debate-interview.json",
     "presets/clean-minimal-captions.json", "presets/modern-captions.json",
     "presets/cinematic-captions.json",
+    "references/capability-detection.md",
+    "references/transcription.md",
+    "references/editorial-review.md",
     "examples/sample-blueprint.json",
     "examples/podcast.md", "examples/education.md",
     "examples/interview.md", "examples/storytelling.md",
@@ -56,6 +60,26 @@ class TestStructure(unittest.TestCase):
             len(list((ROOT / "workflows").glob("*.md"))), 8)
         self.assertGreaterEqual(
             len(list((ROOT / "references").glob("*.md"))), 10)
+
+    def test_skill_referenced_files_exist(self):
+        # Regression: SKILL.md used to reference three files that did not
+        # exist (references/capability-detection.md, transcription.md,
+        # editorial-review.md), and the old >=10-files count could not
+        # catch it. Every references/*.md named in SKILL.md must exist
+        # on disk — and the three named above are asserted explicitly.
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        referenced = sorted(set(re.findall(r"references/[A-Za-z0-9_.\-]+\.md", skill)))
+        self.assertGreater(len(referenced), 0, "SKILL.md names no reference files")
+        missing = [f for f in referenced if not (ROOT / f).exists()]
+        self.assertEqual(missing, [], f"files referenced by SKILL.md are missing: {missing}")
+        for name in (
+            "references/capability-detection.md",
+            "references/transcription.md",
+            "references/editorial-review.md",
+        ):
+            path = ROOT / name
+            self.assertTrue(path.is_file(), f"{name} is missing")
+            self.assertGreater(path.stat().st_size, 0, f"{name} is empty")
 
 
 if __name__ == "__main__":
