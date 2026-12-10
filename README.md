@@ -2,7 +2,7 @@
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)
-![Tests: 49/49](https://img.shields.io/badge/tests-49%2F49%20passing-brightgreen.svg)
+![Tests: 50/50](https://img.shields.io/badge/tests-50%2F50%20passing-brightgreen.svg)
 ![Self-test: 20/20](https://img.shields.io/badge/self--test-20%2F20%20passing-brightgreen.svg)
 ![ffmpeg](https://img.shields.io/badge/rendering-real%20ffmpeg-orange.svg)
 
@@ -212,12 +212,12 @@ python scripts/validate_render.py clip-01.mp4
 
 ## Testing
 
-Verified on 2026-11-30 (Linux, Python 3.12, ffmpeg 8.1.2):
+Verified on 2026-12-10 (Linux, Python 3.12, ffmpeg 8.1.2):
 
 | Suite | Result |
 |---|---|
 | `python scripts/self_test.py` | **20/20 checks passed**, including a real synthetic end-to-end render (testsrc 1280×720 30 s + sine audio → 540×960 clip, all gates pass) |
-| `python -m unittest discover -s tests` | **49/49 tests passed** |
+| `python -m unittest discover -s tests` | **50/50 tests passed** |
 
 The self-test does **not** prove transcription, content understanding, or AI clip discovery work — those need a real source video and a provider, and the report says so. See `docs/limitations.md`.
 
